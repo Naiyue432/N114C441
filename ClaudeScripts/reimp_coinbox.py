@@ -1,0 +1,10 @@
+import unreal
+t = unreal.AssetImportTask()
+t.set_editor_property('filename', 'C:/D/GAME/gameN114c441/pic/art4/coin_box.png'); t.set_editor_property('destination_path', '/Game/Art/V2')
+t.set_editor_property('destination_name', 'T_CoinBox'); t.set_editor_property('automated', True); t.set_editor_property('replace_existing', True)
+unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+tex = unreal.load_asset('/Game/Art/V2/T_CoinBox')
+tex.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+tex.set_editor_property('lod_group', unreal.TextureGroup.TEXTUREGROUP_UI)
+tex.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+unreal.EditorAssetLibrary.save_loaded_asset(tex)
